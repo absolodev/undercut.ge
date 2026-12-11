@@ -58,28 +58,28 @@ if [[ ! -f "$STANDALONE_DIR/node_modules/@prisma/client/index.js" ]]; then
 fi
 
 echo "==> Bundling sync-latest script..."
-ESBUILD_BIN=""
-if [[ -x "$ROOT_DIR/node_modules/.pnpm/node_modules/.bin/esbuild" ]]; then
-  ESBUILD_BIN="$ROOT_DIR/node_modules/.pnpm/node_modules/.bin/esbuild"
-elif command -v esbuild >/dev/null 2>&1; then
-  ESBUILD_BIN="$(command -v esbuild)"
-else
-  ESBUILD_BIN="$(find "$ROOT_DIR/node_modules/.pnpm" -path "*/bin/esbuild" -type f -print -quit 2>/dev/null || true)"
-fi
-
-if [[ -z "$ESBUILD_BIN" ]]; then
-  echo "ERROR: esbuild binary not found" >&2
+ESBUILD_JS="$(find "$ROOT_DIR/node_modules/.pnpm" -path "*/node_modules/esbuild/lib/main.js" -print -quit 2>/dev/null || true)"
+if [[ -z "$ESBUILD_JS" ]]; then
+  echo "ERROR: esbuild module not found" >&2
   exit 1
 fi
 
 mkdir -p "$STANDALONE_DIR/packages/db/dist" "$STANDALONE_DIR/packages/data/current"
-"$ESBUILD_BIN" "$ROOT_DIR/packages/db/prisma/sync-latest.ts" \
-  --bundle \
-  --platform=node \
-  --target=node22 \
-  --format=cjs \
-  --external:@prisma/client \
-  --outfile="$STANDALONE_DIR/packages/db/dist/sync-latest.cjs"
+node -e '
+  const esbuild = require(process.argv[1]);
+  esbuild.buildSync({
+    entryPoints: [process.argv[2]],
+    bundle: true,
+    platform: "node",
+    target: "node22",
+    format: "cjs",
+    external: ["@prisma/client"],
+    outfile: process.argv[3],
+  });
+' "$ESBUILD_JS" \
+  "$ROOT_DIR/packages/db/prisma/sync-latest.ts" \
+  "$STANDALONE_DIR/packages/db/dist/sync-latest.cjs"
+ls -lh "$STANDALONE_DIR/packages/db/dist/sync-latest.cjs"
 
 cp -f "$ROOT_DIR/packages/data/current/constructors.json" \
   "$STANDALONE_DIR/packages/data/current/constructors.json"
