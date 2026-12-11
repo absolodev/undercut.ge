@@ -53,6 +53,30 @@ export async function getActiveWeekendRace(seasonYear: number = CURRENT_SEASON) 
   return pickActiveWeekendRace(races, now);
 }
 
+export async function getLatestCompletedRace(seasonYear: number = CURRENT_SEASON) {
+  const withResults = await prisma.f1_races.findFirst({
+    where: {
+      season_year: seasonYear,
+      sessions: {
+        some: {
+          session_type: "R",
+          results: { some: { finish_position: { not: null } } },
+        },
+      },
+    },
+    orderBy: [{ round: "desc" }],
+    include: raceInclude,
+  });
+
+  if (withResults) return withResults;
+
+  return prisma.f1_races.findFirst({
+    where: { season_year: seasonYear },
+    orderBy: [{ round: "desc" }],
+    include: raceInclude,
+  });
+}
+
 async function getComputedStandings(seasonYear: number) {
   const driverRows = await prisma.$queryRaw<
     Array<{

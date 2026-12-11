@@ -1,0 +1,456 @@
+[
+  {
+    "driver_ref": "max_verstappen",
+    "salary2026M": 67.5,
+    "bonusNote": "+$5M+ performance & win incentives (~$72.5M total est.)",
+    "contractThrough": "2028",
+    "estimatedCareerEarningsM": 340,
+    "crashDamage2026K": 1985,
+    "history": [
+      { "year": 2015, "constructor_ref": "toro_rosso", "team": "Toro Rosso", "salaryM": 0.3 },
+      { "year": 2016, "constructor_ref": "red_bull", "team": "Toro Rosso / Red Bull", "salaryM": 0.7 },
+      { "year": 2017, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 3.0 },
+      { "year": 2018, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 10.0 },
+      { "year": 2019, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 13.5 },
+      { "year": 2020, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 16.0 },
+      { "year": 2021, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 25.0, "note": "1st World Championship" },
+      { "year": 2022, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 40.0, "note": "2nd World Championship" },
+      { "year": 2023, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 55.0, "note": "3rd World Championship" },
+      { "year": 2024, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 55.0, "note": "4th World Championship" },
+      { "year": 2025, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 65.0 },
+      { "year": 2026, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 67.5 }
+    ]
+  },
+  {
+    "driver_ref": "hamilton",
+    "salary2026M": 65.0,
+    "bonusNote": "Ferrari base retainer + image rights & podium incentives",
+    "contractThrough": "2026",
+    "estimatedCareerEarningsM": 520,
+    "crashDamage2026K": 1180,
+    "history": [
+      { "year": 2007, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 0.7, "note": "Rookie season (bonuses excluded)" },
+      { "year": 2008, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 5.0, "note": "1st World Championship" },
+      { "year": 2010, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 16.0 },
+      { "year": 2012, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 18.5 },
+      { "year": 2013, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 25.0, "note": "Mercedes move" },
+      { "year": 2015, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 31.0, "note": "3rd World Championship" },
+      { "year": 2018, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 40.0, "note": "5th World Championship" },
+      { "year": 2020, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 47.0, "note": "7th World Championship" },
+      { "year": 2022, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 40.0 },
+      { "year": 2024, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 45.0, "note": "Final Mercedes year" },
+      { "year": 2025, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 60.0, "note": "Blockbuster Ferrari switch" },
+      { "year": 2026, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 65.0 }
+    ]
+  },
+  {
+    "driver_ref": "russell",
+    "salary2026M": 34.0,
+    "bonusNote": "Senior Mercedes contract post-Hamilton move",
+    "contractThrough": "2026",
+    "estimatedCareerEarningsM": 82,
+    "crashDamage2026K": 920,
+    "history": [
+      { "year": 2019, "constructor_ref": "williams", "team": "Williams", "salaryM": 0.2 },
+      { "year": 2020, "constructor_ref": "williams", "team": "Williams", "salaryM": 0.4 },
+      { "year": 2021, "constructor_ref": "williams", "team": "Williams", "salaryM": 1.0 },
+      { "year": 2022, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 5.0 },
+      { "year": 2023, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 8.0 },
+      { "year": 2024, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 18.0 },
+      { "year": 2025, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 24.0 },
+      { "year": 2026, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 34.0 }
+    ]
+  },
+  {
+    "driver_ref": "leclerc",
+    "salary2026M": 34.0,
+    "bonusNote": "Multi-year Scuderia Ferrari extension + race win incentives",
+    "contractThrough": "2028",
+    "estimatedCareerEarningsM": 145,
+    "crashDamage2026K": 2188,
+    "history": [
+      { "year": 2018, "constructor_ref": "sauber", "team": "Sauber", "salaryM": 0.2 },
+      { "year": 2019, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 3.5 },
+      { "year": 2020, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 9.0 },
+      { "year": 2021, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 12.0 },
+      { "year": 2022, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 12.0 },
+      { "year": 2023, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 24.0 },
+      { "year": 2024, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 30.0 },
+      { "year": 2025, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 34.0 },
+      { "year": 2026, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 34.0 }
+    ]
+  },
+  {
+    "driver_ref": "norris",
+    "salary2026M": 30.0,
+    "bonusNote": "Multi-million championship & race performance incentives",
+    "contractThrough": "2027",
+    "estimatedCareerEarningsM": 105,
+    "crashDamage2026K": 1120,
+    "history": [
+      { "year": 2019, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 0.4 },
+      { "year": 2020, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 1.5 },
+      { "year": 2021, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 5.0 },
+      { "year": 2022, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 12.0 },
+      { "year": 2023, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 15.0 },
+      { "year": 2024, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 20.0 },
+      { "year": 2025, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 25.0 },
+      { "year": 2026, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 30.0 }
+    ]
+  },
+  {
+    "driver_ref": "alonso",
+    "salary2026M": 20.0,
+    "bonusNote": "Aston Martin Honda works partnership lead driver fee",
+    "contractThrough": "2026",
+    "estimatedCareerEarningsM": 365,
+    "crashDamage2026K": 960,
+    "history": [
+      { "year": 2003, "constructor_ref": "renault", "team": "Renault", "salaryM": 1.5 },
+      { "year": 2005, "constructor_ref": "renault", "team": "Renault", "salaryM": 8.0, "note": "1st World Championship" },
+      { "year": 2007, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 22.0 },
+      { "year": 2010, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 30.0 },
+      { "year": 2014, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 35.0 },
+      { "year": 2017, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 30.0 },
+      { "year": 2021, "constructor_ref": "alpine", "team": "Alpine F1 Team", "salaryM": 20.0 },
+      { "year": 2023, "constructor_ref": "aston_martin", "team": "Aston Martin", "salaryM": 18.0 },
+      { "year": 2025, "constructor_ref": "aston_martin", "team": "Aston Martin", "salaryM": 20.0 },
+      { "year": 2026, "constructor_ref": "aston_martin", "team": "Aston Martin", "salaryM": 20.0 }
+    ]
+  },
+  {
+    "driver_ref": "sainz",
+    "salary2026M": 13.0,
+    "bonusNote": "Williams flagship multi-year deal",
+    "contractThrough": "2027",
+    "estimatedCareerEarningsM": 72,
+    "crashDamage2026K": 1150,
+    "history": [
+      { "year": 2015, "constructor_ref": "toro_rosso", "team": "Toro Rosso", "salaryM": 0.4 },
+      { "year": 2018, "constructor_ref": "renault", "team": "Renault", "salaryM": 1.2 },
+      { "year": 2019, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 3.5 },
+      { "year": 2020, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 6.0 },
+      { "year": 2021, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 10.0 },
+      { "year": 2023, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 12.0 },
+      { "year": 2024, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 12.0 },
+      { "year": 2025, "constructor_ref": "williams", "team": "Williams", "salaryM": 10.0 },
+      { "year": 2026, "constructor_ref": "williams", "team": "Williams", "salaryM": 13.0 }
+    ]
+  },
+  {
+    "driver_ref": "piastri",
+    "salary2026M": 13.0,
+    "bonusNote": "Base salary + substantial points & WCC bonuses",
+    "contractThrough": "2028",
+    "estimatedCareerEarningsM": 34,
+    "crashDamage2026K": 1330,
+    "history": [
+      { "year": 2023, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 2.0 },
+      { "year": 2024, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 6.0 },
+      { "year": 2025, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 10.0 },
+      { "year": 2026, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 13.0 }
+    ]
+  },
+  {
+    "driver_ref": "gasly",
+    "salary2026M": 12.0,
+    "bonusNote": "Alpine senior team leader extension",
+    "contractThrough": "2028",
+    "estimatedCareerEarningsM": 46,
+    "crashDamage2026K": 2241,
+    "history": [
+      { "year": 2018, "constructor_ref": "toro_rosso", "team": "Toro Rosso", "salaryM": 0.5 },
+      { "year": 2019, "constructor_ref": "red_bull", "team": "Red Bull / Toro Rosso", "salaryM": 1.4 },
+      { "year": 2021, "constructor_ref": "alphatauri", "team": "AlphaTauri", "salaryM": 5.0 },
+      { "year": 2023, "constructor_ref": "alpine", "team": "Alpine F1 Team", "salaryM": 8.0 },
+      { "year": 2025, "constructor_ref": "alpine", "team": "Alpine F1 Team", "salaryM": 10.0 },
+      { "year": 2026, "constructor_ref": "alpine", "team": "Alpine F1 Team", "salaryM": 12.0 }
+    ]
+  },
+  {
+    "driver_ref": "albon",
+    "salary2026M": 12.0,
+    "bonusNote": "Long-term Williams core leader contract",
+    "contractThrough": "2027",
+    "estimatedCareerEarningsM": 40,
+    "crashDamage2026K": 1100,
+    "history": [
+      { "year": 2019, "constructor_ref": "red_bull", "team": "Toro Rosso / Red Bull", "salaryM": 1.2 },
+      { "year": 2020, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 2.0 },
+      { "year": 2022, "constructor_ref": "williams", "team": "Williams", "salaryM": 2.5 },
+      { "year": 2024, "constructor_ref": "williams", "team": "Williams", "salaryM": 5.0 },
+      { "year": 2025, "constructor_ref": "williams", "team": "Williams", "salaryM": 8.0 },
+      { "year": 2026, "constructor_ref": "williams", "team": "Williams", "salaryM": 12.0 }
+    ]
+  },
+  {
+    "driver_ref": "stroll",
+    "salary2026M": 12.0,
+    "bonusNote": "Rolling multi-year team family ownership contract",
+    "contractThrough": "Multi-year",
+    "estimatedCareerEarningsM": 55,
+    "crashDamage2026K": 1190,
+    "history": [
+      { "year": 2017, "constructor_ref": "williams", "team": "Williams", "salaryM": 1.0 },
+      { "year": 2019, "constructor_ref": "racing_point", "team": "Racing Point", "salaryM": 1.8 },
+      { "year": 2021, "constructor_ref": "aston_martin", "team": "Aston Martin", "salaryM": 10.0 },
+      { "year": 2024, "constructor_ref": "aston_martin", "team": "Aston Martin", "salaryM": 10.0 },
+      { "year": 2026, "constructor_ref": "aston_martin", "team": "Aston Martin", "salaryM": 12.0 }
+    ]
+  },
+  {
+    "driver_ref": "perez",
+    "salary2026M": 8.0,
+    "bonusNote": "Cadillac flagship veteran deal + North American commercial backing",
+    "contractThrough": "2027",
+    "estimatedCareerEarningsM": 88,
+    "crashDamage2026K": 1020,
+    "history": [
+      { "year": 2011, "constructor_ref": "sauber", "team": "Sauber", "salaryM": 0.4 },
+      { "year": 2013, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 2.0 },
+      { "year": 2016, "constructor_ref": "force_india", "team": "Force India", "salaryM": 4.0 },
+      { "year": 2020, "constructor_ref": "racing_point", "team": "Racing Point", "salaryM": 8.0 },
+      { "year": 2022, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 10.0 },
+      { "year": 2024, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 14.0 },
+      { "year": 2026, "constructor_ref": "cadillac", "team": "Cadillac F1 Team", "salaryM": 8.0 }
+    ]
+  },
+  {
+    "driver_ref": "hulkenberg",
+    "salary2026M": 7.0,
+    "bonusNote": "Audi works factory anchor driver contract",
+    "contractThrough": "2027",
+    "estimatedCareerEarningsM": 42,
+    "crashDamage2026K": 820,
+    "history": [
+      { "year": 2010, "constructor_ref": "williams", "team": "Williams", "salaryM": 0.7 },
+      { "year": 2015, "constructor_ref": "force_india", "team": "Force India", "salaryM": 4.0 },
+      { "year": 2018, "constructor_ref": "renault", "team": "Renault", "salaryM": 5.5 },
+      { "year": 2023, "constructor_ref": "haas", "team": "Haas F1 Team", "salaryM": 2.0 },
+      { "year": 2025, "constructor_ref": "sauber", "team": "Kick Sauber", "salaryM": 5.0 },
+      { "year": 2026, "constructor_ref": "audi", "team": "Audi", "salaryM": 7.0 }
+    ]
+  },
+  {
+    "driver_ref": "ocon",
+    "salary2026M": 7.0,
+    "bonusNote": "Haas lead veteran retainer",
+    "contractThrough": "2027",
+    "estimatedCareerEarningsM": 38,
+    "crashDamage2026K": 1207,
+    "history": [
+      { "year": 2017, "constructor_ref": "force_india", "team": "Force India", "salaryM": 0.4 },
+      { "year": 2020, "constructor_ref": "renault", "team": "Renault", "salaryM": 4.0 },
+      { "year": 2022, "constructor_ref": "alpine", "team": "Alpine F1 Team", "salaryM": 5.0 },
+      { "year": 2024, "constructor_ref": "alpine", "team": "Alpine F1 Team", "salaryM": 6.0 },
+      { "year": 2025, "constructor_ref": "haas", "team": "Haas F1 Team", "salaryM": 6.5 },
+      { "year": 2026, "constructor_ref": "haas", "team": "Haas F1 Team", "salaryM": 7.0 }
+    ]
+  },
+  {
+    "driver_ref": "hadjar",
+    "salary2026M": 5.0,
+    "bonusNote": "Red Bull senior promotion + podium/points bonuses",
+    "contractThrough": "2027",
+    "estimatedCareerEarningsM": 7,
+    "crashDamage2026K": 2085,
+    "history": [
+      { "year": 2025, "constructor_ref": "rb", "team": "RB F1 Team", "salaryM": 1.0 },
+      { "year": 2026, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 5.0 }
+    ]
+  },
+  {
+    "driver_ref": "bottas",
+    "salary2026M": 5.0,
+    "bonusNote": "Cadillac veteran experience contract",
+    "contractThrough": "2027",
+    "estimatedCareerEarningsM": 75,
+    "crashDamage2026K": 930,
+    "history": [
+      { "year": 2013, "constructor_ref": "williams", "team": "Williams", "salaryM": 0.6 },
+      { "year": 2016, "constructor_ref": "williams", "team": "Williams", "salaryM": 3.5 },
+      { "year": 2017, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 8.5 },
+      { "year": 2019, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 9.5 },
+      { "year": 2021, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 10.0 },
+      { "year": 2022, "constructor_ref": "alfa", "team": "Alfa Romeo", "salaryM": 10.0 },
+      { "year": 2024, "constructor_ref": "sauber", "team": "Kick Sauber", "salaryM": 10.0 },
+      { "year": 2026, "constructor_ref": "cadillac", "team": "Cadillac F1 Team", "salaryM": 5.0 }
+    ]
+  },
+  {
+    "driver_ref": "antonelli",
+    "salary2026M": 3.5,
+    "bonusNote": "Base ~$3.5M + huge WDC & 10-win title bonus triggers",
+    "contractThrough": "2027",
+    "estimatedCareerEarningsM": 18,
+    "crashDamage2026K": 1380,
+    "history": [
+      { "year": 2025, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 2.0 },
+      { "year": 2026, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 3.5, "note": "2026 World Drivers' Champion" }
+    ]
+  },
+  {
+    "driver_ref": "bortoleto",
+    "salary2026M": 2.0,
+    "bonusNote": "Audi works young-driver contract",
+    "contractThrough": "2027",
+    "estimatedCareerEarningsM": 4,
+    "crashDamage2026K": 790,
+    "history": [
+      { "year": 2025, "constructor_ref": "sauber", "team": "Kick Sauber", "salaryM": 1.5 },
+      { "year": 2026, "constructor_ref": "audi", "team": "Audi", "salaryM": 2.0 }
+    ]
+  },
+  {
+    "driver_ref": "bearman",
+    "salary2026M": 1.0,
+    "bonusNote": "Ferrari-backed Haas contract",
+    "contractThrough": "2027",
+    "estimatedCareerEarningsM": 3,
+    "crashDamage2026K": 2443,
+    "history": [
+      { "year": 2025, "constructor_ref": "haas", "team": "Haas F1 Team", "salaryM": 1.0 },
+      { "year": 2026, "constructor_ref": "haas", "team": "Haas F1 Team", "salaryM": 1.0 }
+    ]
+  },
+  {
+    "driver_ref": "lawson",
+    "salary2026M": 1.0,
+    "bonusNote": "Red Bull pool points incentives",
+    "contractThrough": "2026",
+    "estimatedCareerEarningsM": 3,
+    "crashDamage2026K": 919,
+    "history": [
+      { "year": 2024, "constructor_ref": "rb", "team": "RB F1 Team", "salaryM": 0.5 },
+      { "year": 2025, "constructor_ref": "rb", "team": "Red Bull / RB", "salaryM": 1.0 },
+      { "year": 2026, "constructor_ref": "rb", "team": "RB F1 Team", "salaryM": 1.0 }
+    ]
+  },
+  {
+    "driver_ref": "colapinto",
+    "salary2026M": 0.75,
+    "bonusNote": "Rookie-tier retainer + Latin American sponsor incentives",
+    "contractThrough": "2026",
+    "estimatedCareerEarningsM": 2,
+    "crashDamage2026K": 1179,
+    "history": [
+      { "year": 2024, "constructor_ref": "williams", "team": "Williams", "salaryM": 0.3 },
+      { "year": 2025, "constructor_ref": "alpine", "team": "Alpine F1 Team", "salaryM": 0.6 },
+      { "year": 2026, "constructor_ref": "alpine", "team": "Alpine F1 Team", "salaryM": 0.75 }
+    ]
+  },
+  {
+    "driver_ref": "arvid_lindblad",
+    "salary2026M": 0.75,
+    "bonusNote": "Red Bull Junior Program rookie tier",
+    "contractThrough": "2026",
+    "estimatedCareerEarningsM": 1,
+    "crashDamage2026K": 2031,
+    "history": [
+      { "year": 2026, "constructor_ref": "rb", "team": "RB F1 Team", "salaryM": 0.75 }
+    ]
+  },
+  {
+    "driver_ref": "tsunoda",
+    "salary2026M": 2.0,
+    "bonusNote": "Reserve / substitute appearances",
+    "contractThrough": "2026",
+    "estimatedCareerEarningsM": 8,
+    "crashDamage2026K": 0,
+    "history": [
+      { "year": 2021, "constructor_ref": "alphatauri", "team": "AlphaTauri", "salaryM": 0.5 },
+      { "year": 2023, "constructor_ref": "alphatauri", "team": "AlphaTauri", "salaryM": 1.0 },
+      { "year": 2025, "constructor_ref": "red_bull", "team": "RB / Red Bull Racing", "salaryM": 2.0 },
+      { "year": 2026, "constructor_ref": "rb", "team": "RB F1 Team", "salaryM": 2.0 }
+    ]
+  },
+  {
+    "driver_ref": "vettel",
+    "salary2026M": null,
+    "bonusNote": "Retired (2022)",
+    "contractThrough": "Retired",
+    "estimatedCareerEarningsM": 225,
+    "crashDamage2026K": 0,
+    "history": [
+      { "year": 2008, "constructor_ref": "toro_rosso", "team": "Toro Rosso", "salaryM": 0.5 },
+      { "year": 2010, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 8.0, "note": "1st World Championship" },
+      { "year": 2013, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 22.0, "note": "4th World Championship" },
+      { "year": 2015, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 30.0 },
+      { "year": 2019, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 40.0 },
+      { "year": 2022, "constructor_ref": "aston_martin", "team": "Aston Martin", "salaryM": 15.0 }
+    ]
+  },
+  {
+    "driver_ref": "michael_schumacher",
+    "salary2026M": null,
+    "bonusNote": "Retired (2012)",
+    "contractThrough": "Retired",
+    "estimatedCareerEarningsM": 460,
+    "crashDamage2026K": 0,
+    "history": [
+      { "year": 1994, "constructor_ref": "benetton", "team": "Benetton", "salaryM": 5.0, "note": "1st World Championship" },
+      { "year": 1996, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 25.0 },
+      { "year": 2000, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 35.0, "note": "3rd World Championship" },
+      { "year": 2004, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 45.0, "note": "7th World Championship" },
+      { "year": 2010, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 21.0 }
+    ]
+  },
+  {
+    "driver_ref": "raikkonen",
+    "salary2026M": null,
+    "bonusNote": "Retired (2021)",
+    "contractThrough": "Retired",
+    "estimatedCareerEarningsM": 240,
+    "crashDamage2026K": 0,
+    "history": [
+      { "year": 2002, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 4.0 },
+      { "year": 2007, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 30.0, "note": "World Champion" },
+      { "year": 2013, "constructor_ref": "lotus_f1", "team": "Lotus F1", "salaryM": 18.0 },
+      { "year": 2016, "constructor_ref": "ferrari", "team": "Ferrari", "salaryM": 20.0 },
+      { "year": 2021, "constructor_ref": "alfa", "team": "Alfa Romeo", "salaryM": 5.0 }
+    ]
+  },
+  {
+    "driver_ref": "ricciardo",
+    "salary2026M": null,
+    "bonusNote": "Former F1 driver",
+    "contractThrough": "2024",
+    "estimatedCareerEarningsM": 120,
+    "crashDamage2026K": 0,
+    "history": [
+      { "year": 2014, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 1.5 },
+      { "year": 2018, "constructor_ref": "red_bull", "team": "Red Bull Racing", "salaryM": 6.5 },
+      { "year": 2019, "constructor_ref": "renault", "team": "Renault", "salaryM": 25.0 },
+      { "year": 2021, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 15.0 },
+      { "year": 2024, "constructor_ref": "rb", "team": "RB F1 Team", "salaryM": 7.0 }
+    ]
+  },
+  {
+    "driver_ref": "rosberg",
+    "salary2026M": null,
+    "bonusNote": "Retired (2016)",
+    "contractThrough": "Retired",
+    "estimatedCareerEarningsM": 95,
+    "crashDamage2026K": 0,
+    "history": [
+      { "year": 2008, "constructor_ref": "williams", "team": "Williams", "salaryM": 2.0 },
+      { "year": 2011, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 10.0 },
+      { "year": 2014, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 14.0 },
+      { "year": 2016, "constructor_ref": "mercedes", "team": "Mercedes", "salaryM": 18.0, "note": "World Champion" }
+    ]
+  },
+  {
+    "driver_ref": "button",
+    "salary2026M": null,
+    "bonusNote": "Retired (2017)",
+    "contractThrough": "Retired",
+    "estimatedCareerEarningsM": 140,
+    "crashDamage2026K": 0,
+    "history": [
+      { "year": 2004, "constructor_ref": "bar", "team": "BAR", "salaryM": 4.0 },
+      { "year": 2009, "constructor_ref": "brawn", "team": "Brawn GP", "salaryM": 5.0, "note": "World Champion" },
+      { "year": 2012, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 16.0 },
+      { "year": 2016, "constructor_ref": "mclaren", "team": "McLaren", "salaryM": 13.0 }
+    ]
+  }
+]

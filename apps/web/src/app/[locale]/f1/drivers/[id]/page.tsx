@@ -1,4 +1,5 @@
 import { getDriverProfile, getDriverRecentResults } from "@/lib/data/drivers-profile";
+import { getDriverFinanceProfile } from "@/lib/data/finance";
 import { RecentResults } from "@/components/profiles/recent-results";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -6,6 +7,7 @@ import { DriverHeaderCard } from "@/components/profiles/driver-header-card";
 import { CareerStatsGrid } from "@/components/profiles/career-stats-grid";
 import { SeasonBreakdownTable } from "@/components/profiles/season-breakdown-table";
 import { PerformanceCharts } from "@/components/profiles/performance-charts";
+import { DriverSalaryCard } from "@/components/profiles/driver-salary-card";
 import { TeammateH2H } from "@/components/profiles/teammate-h2h";
 import { buildDriverMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/layout/json-ld";
@@ -39,7 +41,10 @@ export default async function DriverProfilePage({
   if (!data) notFound();
 
   const { driver, stats, poles, fastestLaps, seasonBreakdown } = data;
-  const recentResults = await getDriverRecentResults(driver.id);
+  const [recentResults, salaryProfile] = await Promise.all([
+    getDriverRecentResults(driver.id),
+    getDriverFinanceProfile(driver.driver_ref),
+  ]);
   const seoName = getDriverSeoName(driver.driver_ref, locale, driver.full_name);
 
   const personJsonLd = {
@@ -68,6 +73,7 @@ export default async function DriverProfilePage({
       </div>
 
       <RecentResults results={recentResults} />
+      <DriverSalaryCard data={salaryProfile} />
       <TeammateH2H driverId={driver.id} />
     </div>
   );

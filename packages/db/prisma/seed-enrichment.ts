@@ -53,25 +53,33 @@ export async function seedConstructorLogos(): Promise<void> {
     logo_url: string;
   }>;
 
+  await prisma.f1_constructors.updateMany({ data: { is_active: false } });
+
   for (const asset of assets) {
     await prisma.f1_constructors.updateMany({
       where: { constructor_ref: asset.constructor_ref },
       data: {
-        logo_url: asset.logo_url,
+        ...(asset.logo_url ? { logo_url: asset.logo_url } : {}),
         color_primary: asset.color_primary,
-        is_active: false,
       },
     });
   }
 
-  const currentYear = new Date().getFullYear();
   const activeRefs = await prisma.$queryRaw<Array<{ constructor_ref: string }>>`
+    WITH latest_season AS (
+      SELECT COALESCE(MAX(r.season_year), EXTRACT(YEAR FROM CURRENT_DATE)::int) AS yr
+      FROM f1_results res
+      JOIN f1_sessions s ON res.session_id = s.id
+      JOIN f1_races r ON s.race_id = r.id
+      WHERE s.session_type = 'R'
+    )
     SELECT DISTINCT c.constructor_ref
     FROM f1_constructors c
     JOIN f1_results res ON res.constructor_id = c.id
     JOIN f1_sessions s ON res.session_id = s.id
     JOIN f1_races r ON s.race_id = r.id
-    WHERE r.season_year >= ${currentYear - 1} AND s.session_type = 'R'
+    CROSS JOIN latest_season ls
+    WHERE r.season_year = ls.yr AND s.session_type = 'R'
   `;
 
   for (const row of activeRefs) {
@@ -146,14 +154,21 @@ export async function seedSampleTelemetry(): Promise<void> {
 export async function syncDriverActiveFlags(): Promise<void> {
   await prisma.f1_drivers.updateMany({ data: { is_active: false } });
 
-  const currentYear = new Date().getFullYear();
   const activeDriverIds = await prisma.$queryRaw<Array<{ id: number }>>`
+    WITH latest_season AS (
+      SELECT COALESCE(MAX(r.season_year), EXTRACT(YEAR FROM CURRENT_DATE)::int) AS yr
+      FROM f1_results res
+      JOIN f1_sessions s ON res.session_id = s.id
+      JOIN f1_races r ON s.race_id = r.id
+      WHERE s.session_type = 'R'
+    )
     SELECT DISTINCT d.id
     FROM f1_drivers d
     JOIN f1_results res ON res.driver_id = d.id
     JOIN f1_sessions s ON res.session_id = s.id
     JOIN f1_races r ON s.race_id = r.id
-    WHERE r.season_year >= ${currentYear - 1} AND s.session_type = 'R'
+    CROSS JOIN latest_season ls
+    WHERE r.season_year = ls.yr AND s.session_type = 'R'
   `;
 
   if (activeDriverIds.length) {

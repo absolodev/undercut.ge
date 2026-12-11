@@ -4,6 +4,8 @@
     "seasons": "Seasons",
     "drivers": "Drivers",
     "constructors": "Constructors",
+    "upgrades": "Upgrades",
+    "finance": "Finance",
     "telemetry": "Telemetry",
     "weekend": "Weekend",
     "liveConsole": "LIVE CONSOLE",
@@ -58,6 +60,12 @@
     "mostFastestLaps": "Most Fastest Laps",
     "fastestLaps": "FASTEST LAPS",
     "noRecords": "No records available yet.",
+    "financeCardTitle": "Team Budgets, Salaries & Prize Money",
+    "financeCardDesc": "Compare $215M cost cap spend, driver base salaries & career pay, WCC rank payout simulator, and crash damage.",
+    "financeCardCta": "OPEN FINANCE HUB →",
+    "upgradesCardTitle": "2026 Car Upgrades & Pace Impact",
+    "upgradesCardDesc": "See what each team changed on active wings, floors, sidepods & power units, and how race pace shifted afterwards.",
+    "upgradesCardCta": "EXPLORE UPGRADES →",
     "seoIntro": "UnderCut is your unofficial Formula 1 data companion — live timing during race weekends, championship standings updated after every grand prix, driver and constructor profiles with career statistics, historical season archives from 1950 onward, and telemetry comparison tools. Explore the {year} season calendar, compare teammates head-to-head, and follow every point in the drivers' and constructors' championships."
   },
   "Disclaimer": {

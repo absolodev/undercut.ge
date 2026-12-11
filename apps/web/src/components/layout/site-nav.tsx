@@ -12,6 +12,8 @@ const NAV_ITEMS = [
   { href: "/f1/seasons", labelKey: "seasons" as const },
   { href: "/f1/drivers", labelKey: "drivers" as const },
   { href: "/f1/constructors", labelKey: "constructors" as const },
+  { href: "/f1/upgrades", labelKey: "upgrades" as const },
+  { href: "/f1/finance", labelKey: "finance" as const },
   { href: "/f1/compare", labelKey: "telemetry" as const, accent: true },
 ] as const;
 

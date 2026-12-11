@@ -1,0 +1,48 @@
+{
+  "season": 2026,
+  "concordeAgreement": "9th Concorde Agreement (2026–2030)",
+  "teamCostCapM": 215,
+  "extraRaceAllowanceM": 1.8,
+  "powerUnitCostCapM": 130,
+  "costCapHistory": [
+    { "year": 2021, "capM": 145, "note": "Inaugural FIA Cost Cap (22-race baseline)" },
+    { "year": 2022, "capM": 140, "note": "Planned step-down ($1.2M/race sprint & extra-race adjustment)" },
+    { "year": 2023, "capM": 135, "note": "Base cap stabilized at $135M with inflation indexing" },
+    { "year": 2024, "capM": 135, "note": "Adjusted effectively higher with 24-race calendar & inflation" },
+    { "year": 2025, "capM": 135, "note": "Final year prior to 2026 operational perimeter reset" },
+    { "year": 2026, "capM": 215, "note": "Inflation reset & expanded operational perimeter under 9th Concorde" }
+  ],
+  "exclusions": [
+    "Driver salaries & performance bonuses",
+    "Top 3 highest-paid non-driver executives",
+    "Marketing, PR & VIP hospitality operations",
+    "Power unit development (governed by separate $130M PU cap)",
+    "FIA championship entry fees & driver super-licence fees",
+    "Heritage car demonstrations & non-F1 engineering activities"
+  ],
+  "capExTiers": [
+    { "tier": "Top", "allowanceM": 45, "windowYears": 4, "note": "Top-tier established factories (Ferrari, Mercedes, Red Bull, McLaren)" },
+    { "tier": "Midfield", "allowanceM": 51, "windowYears": 4, "note": "Midfield constructors investing in wind tunnel & simulator upgrades" },
+    { "tier": "Development", "allowanceM": 65, "windowYears": 4, "note": "Catch-up infrastructure allowance for lower-grid & newer entries" }
+  ],
+  "prizePoolEstimatedB": 1.35,
+  "positionPayoutsM": {
+    "1": 142,
+    "2": 133,
+    "3": 124,
+    "4": 115,
+    "5": 105,
+    "6": 95,
+    "7": 87,
+    "8": 78,
+    "9": 69,
+    "10": 60,
+    "11": 51
+  },
+  "cadillacAntiDilutionM": 450,
+  "fiaEntryFee": {
+    "baseUsd": 730060,
+    "championPerPointUsd": 8740,
+    "standardPerPointUsd": 7280
+  }
+}

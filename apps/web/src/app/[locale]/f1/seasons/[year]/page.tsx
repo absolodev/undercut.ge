@@ -1,5 +1,8 @@
 import { getSeasonOverview } from "@/lib/data/archives/seasons";
 import { getLatestStandings } from "@/lib/data/current/season";
+import { getSeasonPointsProgression, getSeasonReliabilityAndPits } from "@/lib/data/season-analytics";
+import { ChampionshipBattleChart } from "@/components/historical/championship-battle-chart";
+import { SeasonReliabilityAndPits } from "@/components/historical/season-reliability-pits";
 import { CURRENT_SEASON } from "@/lib/config";
 import { UI_MIN_SEASON } from "@/lib/season";
 import { Link } from "@/i18n/navigation";
@@ -30,9 +33,11 @@ export default async function SeasonOverviewPage({
     notFound();
   }
 
-  const [races, standings] = await Promise.all([
+  const [races, standings, progression, reliabilityPits] = await Promise.all([
     getSeasonOverview(year),
     getLatestStandings(year),
+    getSeasonPointsProgression(year),
+    getSeasonReliabilityAndPits(year),
   ]);
 
   if (!races || races.length === 0) {
@@ -135,25 +140,30 @@ export default async function SeasonOverviewPage({
         })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
-        <ChampionshipTable
-          title="Drivers' Championship"
-          rows={standings.drivers.map((row) => ({
-            position: row.position,
-            name: row.driver.full_name,
-            points: row.points,
-            wins: "wins" in row ? Number(row.wins) : 0,
-          }))}
-        />
-        <ChampionshipTable
-          title="Constructors' Championship"
-          rows={standings.constructors.map((row) => ({
-            position: row.position,
-            name: row.constructor.name,
-            points: row.points,
-            wins: "wins" in row ? Number(row.wins) : 0,
-          }))}
-        />
+      <div className="space-y-10 mt-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <ChampionshipTable
+            title="Drivers' Championship"
+            rows={standings.drivers.map((row) => ({
+              position: row.position,
+              name: row.driver.full_name,
+              points: row.points,
+              wins: "wins" in row ? Number(row.wins) : 0,
+            }))}
+          />
+          <ChampionshipTable
+            title="Constructors' Championship"
+            rows={standings.constructors.map((row) => ({
+              position: row.position,
+              name: row.constructor.name,
+              points: row.points,
+              wins: "wins" in row ? Number(row.wins) : 0,
+            }))}
+          />
+        </div>
+
+        <ChampionshipBattleChart data={progression} year={year} />
+        <SeasonReliabilityAndPits rows={reliabilityPits} year={year} />
       </div>
     </div>
   );

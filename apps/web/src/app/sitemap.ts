@@ -14,6 +14,8 @@ const STATIC_PATHS = [
   { path: `/f1/seasons/${CURRENT_SEASON}`, priority: 0.8, changeFrequency: "daily" as const },
   { path: "/f1/drivers", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/f1/constructors", priority: 0.7, changeFrequency: "weekly" as const },
+  { path: "/f1/finance", priority: 0.75, changeFrequency: "weekly" as const },
+  { path: "/f1/upgrades", priority: 0.75, changeFrequency: "weekly" as const },
   { path: "/f1/compare", priority: 0.6, changeFrequency: "monthly" as const },
   { path: "/legal/privacy", priority: 0.3, changeFrequency: "yearly" as const },
   { path: "/legal/terms", priority: 0.3, changeFrequency: "yearly" as const },

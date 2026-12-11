@@ -1,6 +1,7 @@
 import { WeekendPreview } from "@/components/home/weekend-preview";
 import {
   getActiveWeekendRace,
+  getLatestCompletedRace,
   getNextRace,
 } from "@/lib/data/current/season";
 import { getLiveLapCount, getLiveRaceStandings } from "@/lib/data/live/standings";
@@ -38,18 +39,25 @@ export default async function WeekendPage({
     getNextRace(seasonYear),
   ]);
 
+  let completedRace: Awaited<ReturnType<typeof getLatestCompletedRace>> = null;
+  if (!weekendRace && !nextRace) {
+    completedRace = await getLatestCompletedRace(seasonYear);
+  }
+
   const [liveStandings, liveLap, weather] = await Promise.all([
     getLiveRaceStandings(),
     getLiveLapCount(),
     getLiveWeather(),
   ]);
 
-  const displayRace = weekendRace || nextRace;
+  const displayRace = weekendRace || nextRace || completedRace;
 
   if (!displayRace) {
     redirect({ href: "/", locale });
     return null;
   }
+
+  const isCompletedRecap = !weekendRace && !nextRace && Boolean(completedRace);
 
   // Find next upcoming session in the weekend timetable
   const upcomingSession = displayRace.sessions?.find(
@@ -80,6 +88,8 @@ export default async function WeekendPage({
       <WeekendPreview
         status={activeStatus}
         race={displayRace as any}
+        seasonYear={seasonYear}
+        isCompletedRecap={isCompletedRecap}
         liveStandings={liveStandings}
         liveLap={liveLap}
         weather={weather}

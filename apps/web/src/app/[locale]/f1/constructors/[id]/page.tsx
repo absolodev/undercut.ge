@@ -1,9 +1,13 @@
 import { getConstructorProfile } from "@/lib/data/constructors-profile";
+import { getConstructorFinanceProfile } from "@/lib/data/finance";
+import { getConstructorUpgrades } from "@/lib/data/upgrades";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { ConstructorHeaderCard } from "@/components/profiles/constructor-header-card";
 import { ConstructorCareerStatsGrid } from "@/components/profiles/constructor-career-stats";
+import { ConstructorFinanceCard } from "@/components/profiles/constructor-finance-card";
+import { ConstructorUpgradesSection } from "@/components/profiles/constructor-upgrades-section";
 import { ConstructorDriversList } from "@/components/profiles/constructor-drivers-list";
 import { ConstructorSeasonTable } from "@/components/profiles/constructor-season-table";
 import { ConstructorPerformanceCharts } from "@/components/profiles/constructor-performance-charts";
@@ -36,7 +40,11 @@ export default async function ConstructorProfilePage({
 }) {
   const locale = (await setLocaleFromParams(params)) as Locale;
   const { id } = await params;
-  const data = await getConstructorProfile(id);
+  const [data, financeData, upgrades] = await Promise.all([
+    getConstructorProfile(id),
+    getConstructorFinanceProfile(id),
+    getConstructorUpgrades(id),
+  ]);
   if (!data) notFound();
 
   const t = await getTranslations("Constructors");
@@ -75,6 +83,10 @@ export default async function ConstructorProfilePage({
           bestFinish: t("bestFinish"),
         }}
       />
+
+      <ConstructorFinanceCard data={financeData} />
+
+      <ConstructorUpgradesSection upgrades={upgrades} constructorName={constructor.name} />
 
       <ConstructorDriversList
         drivers={drivers}

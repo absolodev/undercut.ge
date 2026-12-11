@@ -60,6 +60,18 @@
     "logo_url": "https://media.formula1.com/image/upload/f_auto/q_auto/content/dam/fom-website/2018-redesign-assets/Team%20logos/haas"
   },
   {
+    "constructor_ref": "audi",
+    "name": "Audi",
+    "color_primary": "#F50537",
+    "logo_url": ""
+  },
+  {
+    "constructor_ref": "cadillac",
+    "name": "Cadillac F1 Team",
+    "color_primary": "#D4AF37",
+    "logo_url": ""
+  },
+  {
     "constructor_ref": "alphatauri",
     "name": "AlphaTauri",
     "color_primary": "#6692FF",

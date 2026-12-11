@@ -48,6 +48,43 @@ async function syncSeason(targetYear: number): Promise<void> {
   await seedConstructorLogos();
   await syncDriverActiveFlags();
 
+  const totalRaces = await prisma.f1_races.count({ where: { season_year: targetYear } });
+  const futureRaces = await prisma.f1_races.count({
+    where: { season_year: targetYear, race_date: { gt: new Date() } },
+  });
+  let championDriverId: number | null = null;
+  let championConstructorId: number | null = null;
+
+  if (totalRaces > 0 && futureRaces === 0) {
+    const [topDriver, topConstructor] = await Promise.all([
+      prisma.f1_driver_standings.findFirst({
+        where: { season_year: targetYear, round: totalRaces, position: 1 },
+        select: { driver_id: true },
+      }),
+      prisma.f1_constructor_standings.findFirst({
+        where: { season_year: targetYear, round: totalRaces, position: 1 },
+        select: { constructor_id: true },
+      }),
+    ]);
+    championDriverId = topDriver?.driver_id ?? null;
+    championConstructorId = topConstructor?.constructor_id ?? null;
+  }
+
+  await prisma.f1_seasons.upsert({
+    where: { year: targetYear },
+    update: {
+      total_races: totalRaces || null,
+      ...(championDriverId ? { champion_driver_id: championDriverId } : {}),
+      ...(championConstructorId ? { champion_constructor_id: championConstructorId } : {}),
+    },
+    create: {
+      year: targetYear,
+      total_races: totalRaces || null,
+      champion_driver_id: championDriverId,
+      champion_constructor_id: championConstructorId,
+    },
+  });
+
   console.log("7/7 OpenF1 telemetry for the latest completed race …");
   try {
     await syncOpenF1Telemetry({ onlyIfMissing: true });

@@ -153,7 +153,7 @@ export async function SeasonDashboard({
           <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold">{t("title")}</h1>
           <p className="text-white/50 font-mono text-sm mt-1">{t("subtitle")}</p>
         </div>
-        {nextRace && (
+        {nextRace ? (
           <NextRaceCard
             seasonYear={seasonYear}
             race={nextRace}
@@ -161,7 +161,13 @@ export async function SeasonDashboard({
             detailsLabel={t("raceDetails")}
             nextLabel={t("nextRace")}
           />
-        )}
+        ) : driverStandings.length > 0 && constructorStandings.length > 0 ? (
+          <SeasonChampionsCard
+            seasonYear={seasonYear}
+            driver={driverStandings[0]}
+            constructor={constructorStandings[0]}
+          />
+        ) : null}
       </header>
 
       <section className="grid grid-cols-2 md:grid-cols-4 gap-4" aria-label="Season statistics">
@@ -210,6 +216,40 @@ export async function SeasonDashboard({
           winsLabel={(count) => t("standingWins", { count })}
         />
       </div>
+
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="F1 Finance and Technical Hub">
+        <Link
+          href="/f1/finance"
+          className="bg-[#111] border border-white/10 hover:border-[#E10600]/60 rounded-lg p-5 transition-colors flex flex-col justify-between gap-3"
+        >
+          <div>
+            <p className="text-[10px] font-mono text-[#E10600] font-bold uppercase tracking-wider">
+              {seasonYear} ECONOMICS &amp; CONTRACTS
+            </p>
+            <h2 className="font-display text-xl font-bold mt-1">{t("financeCardTitle")}</h2>
+            <p className="text-xs font-mono text-white/55 mt-1.5 leading-relaxed">
+              {t("financeCardDesc")}
+            </p>
+          </div>
+          <span className="text-xs font-mono text-[#E10600] font-bold">{t("financeCardCta")}</span>
+        </Link>
+
+        <Link
+          href="/f1/upgrades"
+          className="bg-[#111] border border-white/10 hover:border-[#E10600]/60 rounded-lg p-5 transition-colors flex flex-col justify-between gap-3"
+        >
+          <div>
+            <p className="text-[10px] font-mono text-[#E10600] font-bold uppercase tracking-wider">
+              {seasonYear} AERO &amp; POWER UNITS
+            </p>
+            <h2 className="font-display text-xl font-bold mt-1">{t("upgradesCardTitle")}</h2>
+            <p className="text-xs font-mono text-white/55 mt-1.5 leading-relaxed">
+              {t("upgradesCardDesc")}
+            </p>
+          </div>
+          <span className="text-xs font-mono text-[#E10600] font-bold">{t("upgradesCardCta")}</span>
+        </Link>
+      </section>
 
       <article className="bg-[#111] border border-white/10 rounded-lg p-5">
         <div className="flex items-center justify-between mb-4">
@@ -313,6 +353,78 @@ function NextRaceCard({
         >
           {detailsLabel}
         </Link>
+      </div>
+    </article>
+  );
+}
+
+function SeasonChampionsCard({
+  seasonYear,
+  driver,
+  constructor,
+}: {
+  seasonYear: number;
+  driver: StandingRow;
+  constructor: StandingRow;
+}) {
+  return (
+    <article className="bg-[#111] border border-white/10 rounded-lg p-5 min-w-[280px] max-w-md space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-[10px] font-mono text-[#E10600] font-bold uppercase tracking-wider">
+          {seasonYear} World Champions
+        </p>
+        <Link href={`/f1/seasons/${seasonYear}`} className="text-[10px] font-mono text-white/50 hover:text-white">
+          ARCHIVE →
+        </Link>
+      </div>
+
+      <div className="space-y-3">
+        <div className="flex items-center gap-3 bg-white/[0.03] border border-white/10 rounded p-3">
+          <DriverAvatar
+            driverRef={driver.driverRef}
+            name={driver.label}
+            headshotUrl={driver.headshotUrl}
+            size={40}
+          />
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-mono text-white/40 uppercase">Drivers&apos; Champion</p>
+            <Link
+              href={driver.driverRef ? `/f1/drivers/${driver.driverRef}` : `/f1/drivers?season=${seasonYear}`}
+              className="font-display font-bold text-base hover:text-[#E10600] truncate block"
+            >
+              {driver.label}
+            </Link>
+            <p className="text-xs font-mono text-white/50">
+              {driver.points} pts{driver.wins ? ` · ${driver.wins} wins` : ""}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 bg-white/[0.03] border border-white/10 rounded p-3">
+          <TeamLogo
+            constructorRef={constructor.constructorRef}
+            name={constructor.label}
+            logoUrl={constructor.logoUrl}
+            color={constructor.color}
+            size={32}
+          />
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-mono text-white/40 uppercase">Constructors&apos; Champion</p>
+            <Link
+              href={
+                constructor.constructorRef
+                  ? `/f1/constructors/${constructor.constructorRef}`
+                  : `/f1/constructors?season=${seasonYear}`
+              }
+              className="font-display font-bold text-base hover:text-[#E10600] truncate block"
+            >
+              {constructor.label}
+            </Link>
+            <p className="text-xs font-mono text-white/50">
+              {constructor.points} pts{constructor.wins ? ` · ${constructor.wins} wins` : ""}
+            </p>
+          </div>
+        </div>
       </div>
     </article>
   );

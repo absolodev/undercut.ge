@@ -9,11 +9,14 @@ import { getCircuitData } from "@/lib/track-maps";
 
 interface WeekendPreviewProps {
   status: LiveSessionStatus;
+  seasonYear?: number;
+  isCompletedRecap?: boolean;
   liveStandings?: LiveStanding[] | null;
   liveLap?: { current: number; total: number } | null;
   weather?: (WeatherData & { source?: string }) | null;
   race: {
     id?: number;
+    season_year?: number;
     race_name: string;
     round: number;
     race_date: Date;
@@ -44,7 +47,8 @@ function formatCountdown(seconds: number | null): string {
   return `${mins}m`;
 }
 
-export function WeekendPreview({ status, race, liveStandings, liveLap, weather }: WeekendPreviewProps) {
+export function WeekendPreview({ status, race, seasonYear, isCompletedRecap, liveStandings, liveLap, weather }: WeekendPreviewProps) {
+  const raceYear = seasonYear ?? race.season_year ?? new Date(race.race_date).getUTCFullYear();
   const sortedSessions = [...(race.sessions ?? [])].sort(
     (a, b) => new Date(a.date_start).getTime() - new Date(b.date_start).getTime()
   );
@@ -59,7 +63,9 @@ export function WeekendPreview({ status, race, liveStandings, liveLap, weather }
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[#E10600] font-mono text-xs font-bold">RACE WEEKEND</span>
+            <span className="text-[#E10600] font-mono text-xs font-bold">
+              {isCompletedRecap ? "SEASON COMPLETE · LATEST RACE WEEKEND" : "RACE WEEKEND"}
+            </span>
             <span className="text-[10px] font-mono bg-white/10 text-white/70 px-2 py-0.5 rounded">
               ROUND {race.round}
             </span>
@@ -70,7 +76,17 @@ export function WeekendPreview({ status, race, liveStandings, liveLap, weather }
             {race.circuit.country ? `, ${race.circuit.country}` : ""}
           </p>
         </div>
-        {status.countdownSeconds !== null && (
+        {isCompletedRecap ? (
+          <Link
+            href={`/f1/seasons/${raceYear}/${race.round}`}
+            className="bg-[#111] border border-[#E10600]/40 hover:border-[#E10600] rounded-lg px-5 py-3 text-center transition-colors"
+          >
+            <p className="text-[10px] font-mono text-white/40 uppercase">Season Finale Recap</p>
+            <p className="font-mono text-sm font-bold text-[#E10600] mt-1">
+              VIEW FULL RACE RESULTS →
+            </p>
+          </Link>
+        ) : status.countdownSeconds !== null ? (
           <div className="bg-[#111] border border-white/10 rounded-lg px-5 py-3 text-center min-w-[200px]">
             <p className="text-[10px] font-mono text-white/40 uppercase">Next session</p>
             <p className="font-display text-2xl font-bold text-[#E10600]">
@@ -80,7 +96,7 @@ export function WeekendPreview({ status, race, liveStandings, liveLap, weather }
               <p className="text-xs font-mono text-white/50 mt-1">{status.sessionName}</p>
             )}
           </div>
-        )}
+        ) : null}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

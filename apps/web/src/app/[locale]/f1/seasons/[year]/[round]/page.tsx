@@ -1,4 +1,6 @@
 import { getRaceArchive } from "@/lib/data/races";
+import { getRaceUpgrades } from "@/lib/data/upgrades";
+import { RaceUpgradesSection } from "@/components/historical/race-upgrades-section";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -149,7 +151,12 @@ export default async function RaceArchivePage({
 }) {
   await setLocaleFromParams(params);
   const { year, round } = await params;
-  const race = await getRaceArchive(parseInt(year), parseInt(round)) as any;
+  const yearNum = parseInt(year);
+  const roundNum = parseInt(round);
+  const [race, raceUpgrades] = await Promise.all([
+    getRaceArchive(yearNum, roundNum) as Promise<any>,
+    getRaceUpgrades(yearNum, roundNum),
+  ]);
   if (!race) notFound();
 
   const raceSession = race.sessions.find((session: any) => session.session_type === "R");
@@ -411,6 +418,7 @@ export default async function RaceArchivePage({
           </TabsContent>
         )}
       </Tabs>
+      <RaceUpgradesSection upgrades={raceUpgrades} />
     </div>
   );
 }
