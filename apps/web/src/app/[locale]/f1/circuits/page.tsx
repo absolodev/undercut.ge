@@ -4,6 +4,8 @@ import { PageHeader } from "@/components/layout/page-header";
 import { buildPageMetadata } from "@/lib/seo";
 import { setLocaleFromParams } from "@/i18n/set-request-locale";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = buildPageMetadata({
   title: "F1 Circuits — UnderCut",
   description: "Track layouts, corner guides, and race history for every Formula 1 circuit.",

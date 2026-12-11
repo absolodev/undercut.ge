@@ -26,6 +26,7 @@ const getLocalIPs = (): string[] => {
 };
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   typescript: {
     ignoreBuildErrors: process.env.SKIP_TS_BUILD === "1" || process.env.NODE_ENV === "production",
   },

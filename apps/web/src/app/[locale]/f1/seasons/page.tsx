@@ -7,6 +7,8 @@ import { PageHeader } from "@/components/layout/page-header";
 import { buildPageMetadata } from "@/lib/seo";
 import { setLocaleFromParams } from "@/i18n/set-request-locale";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = buildPageMetadata({
   title: "F1 Seasons — UnderCut",
   description: "Browse current and historical Formula 1 seasons, calendars, and champions.",
