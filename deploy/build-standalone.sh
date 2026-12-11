@@ -12,6 +12,10 @@ rm -rf "$STANDALONE_DIR"
 echo "==> Generating Prisma client (native + debian-openssl-3.0.x)..."
 pnpm --filter @pitwall/db db:generate
 
+echo "==> Building workspace packages required by web..."
+pnpm --filter @pitwall/socket-client build
+pnpm --filter @pitwall/stores build
+
 echo "==> Building Next.js standalone app..."
 SKIP_TS_BUILD=1 pnpm --filter web build
 

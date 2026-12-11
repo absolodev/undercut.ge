@@ -62,8 +62,13 @@ jobs:
             "${DEPLOY_USER}@${DEPLOY_HOST}" bash -s <<'EOF'
           set -euo pipefail
           sudo /usr/bin/systemctl restart undercut-web
-          sleep 3
-          systemctl is-active --quiet undercut-web
-          curl -sf --max-time 10 http://127.0.0.1:3000/en >/dev/null
-          echo "Deployment verified successfully."
+          for i in $(seq 1 10); do
+            if systemctl is-active --quiet undercut-web && curl -sf --max-time 10 http://127.0.0.1:3000/en >/dev/null; then
+              echo "Deployment verified successfully."
+              exit 0
+            fi
+            sleep 2
+          done
+          sudo /usr/bin/systemctl status undercut-web --no-pager || true
+          exit 1
           EOF
