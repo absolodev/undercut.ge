@@ -145,14 +145,14 @@ export async function seedPenaltiesFromResults(year: number): Promise<void> {
   }
 }
 
-export async function seedPitStopsForRace(year: number, round: number): Promise<void> {
+export async function seedPitStopsForRace(year: number, round: number): Promise<boolean> {
   const ctx = await getRaceSession(year, round);
-  if (!ctx) return;
+  if (!ctx) return false;
 
   const existing = await prisma.f1_pit_stops.count({
     where: { session_id: ctx.session.id },
   });
-  if (existing > 0) return;
+  if (existing > 0) return false;
 
   let offset = 0;
   let total = 1;
@@ -199,19 +199,20 @@ export async function seedPitStopsForRace(year: number, round: number): Promise<
     offset += limit;
     await delay(DELAY_MS);
   }
+  return true;
 }
 
-export async function seedLapsForRace(year: number, round: number): Promise<void> {
+export async function seedLapsForRace(year: number, round: number): Promise<boolean> {
   const ctx = await getRaceSession(year, round);
-  if (!ctx) return;
+  if (!ctx) return false;
 
   const existing = await prisma.f1_laps.count({
     where: { session_id: ctx.session.id },
   });
-  const missingPosition = await prisma.f1_laps.count({
-    where: { session_id: ctx.session.id, position: null },
+  const positioned = await prisma.f1_laps.count({
+    where: { session_id: ctx.session.id, position: { not: null } },
   });
-  if (existing > 0 && missingPosition === 0) return;
+  if (existing > 0 && positioned > 0) return false;
 
   let offset = 0;
   let total = 1;
@@ -272,6 +273,7 @@ export async function seedLapsForRace(year: number, round: number): Promise<void
       data: { total_laps: maxLap },
     });
   }
+  return true;
 }
 
 export async function deriveStintsForSession(sessionId: number, totalLaps: number): Promise<void> {
@@ -372,18 +374,34 @@ export async function seedSessionDetailsForYear(year: number): Promise<void> {
   const races = await prisma.f1_races.findMany({
     where: { season_year: year },
     orderBy: { round: "asc" },
-    select: { round: true },
+    select: { round: true, race_date: true },
   });
 
-  for (const { round } of races) {
-    console.log(`  ${year} R${round}: pit stops & laps`);
-    try {
-      await seedPitStopsForRace(year, round);
-      await seedLapsForRace(year, round);
-    } catch (err) {
-      console.error(`  ${year} R${round} session details failed:`, err);
+  const now = Date.now();
+  let skipped = 0;
+
+  for (const race of races) {
+    if (race.race_date.getTime() > now) {
+      skipped += 1;
+      continue;
     }
-    await delay(DELAY_MS);
+    try {
+      const fetchedPits = await seedPitStopsForRace(year, race.round);
+      const fetchedLaps = await seedLapsForRace(year, race.round);
+      if (fetchedPits || fetchedLaps) {
+        console.log(`  ${year} R${race.round}: synced pit stops & laps`);
+        await delay(DELAY_MS);
+      } else {
+        skipped += 1;
+      }
+    } catch (err) {
+      console.error(`  ${year} R${race.round} session details failed:`, err);
+      await delay(DELAY_MS);
+    }
+  }
+
+  if (skipped > 0) {
+    console.log(`  ${year}: skipped ${skipped} already-synced or future round(s)`);
   }
 
   await seedStintsForYear(year);

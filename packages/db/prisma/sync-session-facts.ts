@@ -200,7 +200,7 @@ async function constructorFor(raceId: number, driverId: number): Promise<number 
   return raceResult?.constructor_id ?? null;
 }
 
-async function syncJolpicaSprints(year: number, stats: Stats): Promise<void> {
+async function syncJolpicaSprints(year: number, stats: Stats, onlyMissing = false): Promise<void> {
   if (year < 2021) return;
   const races = await prisma.f1_races.findMany({
     where: { season_year: year },
@@ -210,6 +210,11 @@ async function syncJolpicaSprints(year: number, stats: Stats): Promise<void> {
 
   for (const race of races) {
     if (race.sessions.length === 0) continue;
+    const session = race.sessions[0]!;
+    if (onlyMissing) {
+      const existingSprint = await prisma.f1_results.count({ where: { session_id: session.id } });
+      if (existingSprint > 0) continue;
+    }
     const url = `${JOLPICA}/${year}/${race.round}/sprint.json?limit=100`;
     let data: {
       MRData?: { RaceTable?: { Races?: Array<{ SprintResults?: Array<Record<string, unknown>> }> } };
@@ -223,12 +228,6 @@ async function syncJolpicaSprints(year: number, stats: Stats): Promise<void> {
     const results = data?.MRData?.RaceTable?.Races?.[0]?.SprintResults ?? [];
     if (results.length === 0) {
       await sleep(200);
-      continue;
-    }
-    const session = race.sessions[0];
-    if (!session) {
-      console.log(`  no S session for ${year} R${race.round}, skipping ${results.length} sprint rows`);
-      await sleep(300);
       continue;
     }
     for (const row of results) {
@@ -595,6 +594,7 @@ async function syncLaps(
   resolve: ReturnType<typeof makeResolver>,
   allowed: Set<number>,
   stats: Stats,
+  onlyMissing = false,
 ): Promise<Array<{ driver_number: number; date_start: string; lap_duration: number | null }>> {
   const ofDrivers = await fetchJson<OfDriver[]>(`${OPENF1}/drivers?session_key=${sessionKey}`);
   const collected: Array<{ driver_number: number; date_start: string; lap_duration: number | null }> = [];
@@ -603,6 +603,12 @@ async function syncLaps(
     if (!driver) {
       console.log(`  no DB driver for #${ofDriver.driver_number} ${ofDriver.full_name ?? ""}`);
       continue;
+    }
+    if (onlyMissing) {
+      const existingDriverSectors = await prisma.f1_laps.count({
+        where: { session_id: sessionId, driver_id: driver.id, sector_1_ms: { not: null } },
+      });
+      if (existingDriverSectors > 0) continue;
     }
     const laps = await fetchJson<Array<{
       driver_number: number;
@@ -702,7 +708,12 @@ async function syncSessionResult(
   if (written) console.log(`  ${kind} results ${written}`);
 }
 
-async function syncOpenF1Year(year: number, stats: Stats, roundFilter?: number): Promise<void> {
+async function syncOpenF1Year(
+  year: number,
+  stats: Stats,
+  roundFilter?: number,
+  onlyMissing = false,
+): Promise<void> {
   const ofSessions = await fetchJson<OfSession[]>(`${OPENF1}/sessions?year=${year}`);
   if (!ofSessions?.length) {
     console.log(`  OpenF1 returned no sessions for ${year}`);
@@ -721,21 +732,42 @@ async function syncOpenF1Year(year: number, stats: Stats, roundFilter?: number):
     orderBy: { round: "desc" },
   });
 
+  let skippedRounds = 0;
+
   for (const race of races) {
     if (race.race_date.getTime() > Date.now()) {
       console.log(`— ${year} R${race.round} ${race.race_name} not raced yet, skipping OpenF1`);
       continue;
     }
-    console.log(`— ${year} R${race.round} ${race.race_name}`);
+    let raceLogged = false;
+    const logRace = () => {
+      if (!raceLogged) {
+        console.log(`— ${year} R${race.round} ${race.race_name}`);
+        raceLogged = true;
+      }
+    };
     const byType = new Map(race.sessions.map((session) => [session.session_type, session]));
     const raceSession = byType.get("R");
     if (raceSession?.session_key) {
-      try {
-        const allowed = await sessionDriverIds(race.id, raceSession.id);
-        await syncStints(raceSession.id, raceSession.session_key, resolve, allowed, stats);
-        await syncPits(raceSession.id, raceSession.session_key, resolve, allowed, stats);
-      } catch (error) {
-        console.log(`  stints/pits failed: ${error instanceof Error ? error.message : error}`);
+      const needStints =
+        !onlyMissing ||
+        (await prisma.f1_stints.count({
+          where: { session_id: raceSession.id, compound: { not: "UNKNOWN" } },
+        })) === 0;
+      const needPits =
+        !onlyMissing ||
+        (await prisma.f1_pit_stops.count({
+          where: { session_id: raceSession.id, pit_lane_time_ms: { not: null } },
+        })) === 0;
+      if (needStints || needPits) {
+        logRace();
+        try {
+          const allowed = await sessionDriverIds(race.id, raceSession.id);
+          if (needStints) await syncStints(raceSession.id, raceSession.session_key, resolve, allowed, stats);
+          if (needPits) await syncPits(raceSession.id, raceSession.session_key, resolve, allowed, stats);
+        } catch (error) {
+          console.log(`  stints/pits failed: ${error instanceof Error ? error.message : error}`);
+        }
       }
     }
 
@@ -745,13 +777,39 @@ async function syncOpenF1Year(year: number, stats: Stats, roundFilter?: number):
     for (const type of ["Q", "S", "SQ", "R"] as const) {
       const session = byType.get(type);
       if (!session?.session_key) continue;
+      const needWx =
+        !onlyMissing ||
+        (await prisma.f1_weather_snapshots.count({ where: { session_id: session.id } })) === 0;
+      const needRc =
+        !onlyMissing ||
+        (await prisma.f1_race_control_messages.count({ where: { session_id: session.id } })) === 0;
+      let needLaps = false;
+      if (type === "Q" || type === "S" || type === "R") {
+        if (!onlyMissing) {
+          needLaps = true;
+        } else {
+          const s1Count = await prisma.f1_laps.count({
+            where: { session_id: session.id, sector_1_ms: { not: null } },
+          });
+          if (type === "R") {
+            const totalLapRows = await prisma.f1_laps.count({ where: { session_id: session.id } });
+            needLaps = s1Count === 0 || (totalLapRows > 0 && s1Count < Math.floor(totalLapRows * 0.5));
+          } else {
+            needLaps = s1Count === 0;
+          }
+        }
+      }
+      if (!needWx && !needRc && !needLaps) continue;
+      logRace();
       try {
         const allowed = await sessionDriverIds(race.id, session.id);
-        await syncWeather(session.id, session.session_key, stats);
-        const messages = await syncRaceControl(session.id, session.session_key, resolve, allowed, stats);
+        if (needWx) await syncWeather(session.id, session.session_key, stats);
+        const messages = needRc
+          ? await syncRaceControl(session.id, session.session_key, resolve, allowed, stats)
+          : [];
         if (type === "Q") qualiMessages = messages;
-        if (type === "Q" || type === "S" || type === "R") {
-          const laps = await syncLaps(session.id, session.session_key, resolve, allowed, stats);
+        if (needLaps && (type === "Q" || type === "S" || type === "R")) {
+          const laps = await syncLaps(session.id, session.session_key, resolve, allowed, stats, onlyMissing);
           if (type === "Q") qualiLaps = laps;
         }
       } catch (error) {
@@ -760,24 +818,37 @@ async function syncOpenF1Year(year: number, stats: Stats, roundFilter?: number):
     }
 
     const quali = byType.get("Q");
-    if (quali) {
+    if (quali && qualiMessages.length > 0 && qualiLaps.length > 0) {
+      logRace();
       const allowed = await sessionDriverIds(race.id, quali.id);
       await fillQualifyingTimes(quali.id, qualiMessages, qualiLaps, resolve, allowed, stats);
     }
 
     const sprintQuali = byType.get("SQ");
     if (sprintQuali?.session_key) {
-      try {
-        const allowed = await sessionDriverIds(race.id, sprintQuali.id);
-        await syncSessionResult(race.id, sprintQuali.id, sprintQuali.session_key, resolve, allowed, "sq", stats);
-      } catch (error) {
-        console.log(`  sprint quali failed: ${error instanceof Error ? error.message : error}`);
+      const needSq =
+        !onlyMissing ||
+        (await prisma.f1_results.count({ where: { session_id: sprintQuali.id } })) === 0;
+      if (needSq) {
+        logRace();
+        try {
+          const allowed = await sessionDriverIds(race.id, sprintQuali.id);
+          await syncSessionResult(race.id, sprintQuali.id, sprintQuali.session_key, resolve, allowed, "sq", stats);
+        } catch (error) {
+          console.log(`  sprint quali failed: ${error instanceof Error ? error.message : error}`);
+        }
       }
     }
 
+    const isRecentForPractice = Date.now() - race.race_date.getTime() <= 21 * 86_400_000;
     for (const type of ["FP1", "FP2", "FP3"]) {
       const session = byType.get(type);
       if (!session?.session_key) continue;
+      if (onlyMissing) {
+        const hasRes = (await prisma.f1_results.count({ where: { session_id: session.id } })) > 0;
+        if (hasRes || !isRecentForPractice) continue;
+      }
+      logRace();
       try {
         const allowed = await sessionDriverIds(race.id, session.id);
         await syncSessionResult(race.id, session.id, session.session_key, resolve, allowed, "practice", stats);
@@ -785,6 +856,12 @@ async function syncOpenF1Year(year: number, stats: Stats, roundFilter?: number):
         console.log(`  ${type} results failed: ${error instanceof Error ? error.message : error}`);
       }
     }
+
+    if (!raceLogged) skippedRounds += 1;
+  }
+
+  if (skippedRounds > 0) {
+    console.log(`  ${year}: skipped ${skippedRounds} already-complete OpenF1 round(s)`);
   }
 }
 
@@ -793,11 +870,13 @@ export async function syncSessionFacts(options: {
   from?: number;
   to?: number;
   round?: number;
+  onlyMissing?: boolean;
 } = {}): Promise<Stats> {
   await ensureSpeedColumns();
   const fallback = parseInt(process.env.CURRENT_SEASON ?? String(new Date().getFullYear()), 10);
   const from = options.from ?? options.year ?? fallback;
   const to = options.to ?? options.year ?? from;
+  const onlyMissing = options.onlyMissing ?? false;
   const stats = emptyStats();
 
   for (let year = to; year >= from; year--) {
@@ -806,12 +885,12 @@ export async function syncSessionFacts(options: {
       continue;
     }
     console.log(`\n=== session facts ${year} ===`);
-    await syncJolpicaSprints(year, stats);
+    await syncJolpicaSprints(year, stats, onlyMissing);
     if (year <= 2022) {
       if (!options.round) await rewritePreOpenF1Stints(year, stats);
       continue;
     }
-    await syncOpenF1Year(year, stats, options.round);
+    await syncOpenF1Year(year, stats, options.round, onlyMissing);
   }
 
   console.log(

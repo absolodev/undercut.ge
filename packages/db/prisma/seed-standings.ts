@@ -58,7 +58,27 @@ export async function seedStandingsForYear(year: number): Promise<void> {
     orderBy: { round: "asc" },
   });
 
-  for (const race of races) {
+  const now = Date.now();
+  const FOURTEEN_DAYS_MS = 14 * 86_400_000;
+  const completed = races.filter((race) => race.race_date.getTime() <= now);
+  const latestCompletedRound = completed.at(-1)?.round ?? 0;
+  let skipped = 0;
+
+  for (const race of completed) {
+    const [driverCount, constructorCount] = await Promise.all([
+      prisma.f1_driver_standings.count({ where: { race_id: race.id } }),
+      prisma.f1_constructor_standings.count({ where: { race_id: race.id } }),
+    ]);
+    if (
+      driverCount > 0 &&
+      constructorCount > 0 &&
+      race.round !== latestCompletedRound &&
+      now - race.race_date.getTime() > FOURTEEN_DAYS_MS
+    ) {
+      skipped += 1;
+      continue;
+    }
+
     const driverData = await fetchJolpicaJson(
       `${JOLPICA_BASE}/${year}/${race.round}/driverStandings.json`,
     );
@@ -136,5 +156,9 @@ export async function seedStandingsForYear(year: number): Promise<void> {
     }
 
     await delay(DELAY_MS);
+  }
+
+  if (skipped > 0) {
+    console.log(`  ${year}: skipped ${skipped} already-populated round standings`);
   }
 }

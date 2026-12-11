@@ -58,11 +58,13 @@ async function syncSeason(targetYear: number): Promise<void> {
   if (totalRaces > 0 && futureRaces === 0) {
     const [topDriver, topConstructor] = await Promise.all([
       prisma.f1_driver_standings.findFirst({
-        where: { season_year: targetYear, round: totalRaces, position: 1 },
+        where: { season_year: targetYear, position: 1 },
+        orderBy: { round: "desc" },
         select: { driver_id: true },
       }),
       prisma.f1_constructor_standings.findFirst({
-        where: { season_year: targetYear, round: totalRaces, position: 1 },
+        where: { season_year: targetYear, position: 1 },
+        orderBy: { round: "desc" },
         select: { constructor_id: true },
       }),
     ]);
@@ -94,7 +96,7 @@ async function syncSeason(targetYear: number): Promise<void> {
 
   console.log("8/8 Session facts (tyres, pits, sprints, weather, sectors) …");
   try {
-    await syncSessionFacts({ year: targetYear });
+    await syncSessionFacts({ year: targetYear, onlyMissing: true });
   } catch (error) {
     console.error("Session facts sync failed:", error);
   }
